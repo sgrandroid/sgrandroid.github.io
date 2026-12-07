@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 | Jellykit Site</title>
+  <link rel="icon" href="/icon.svg">
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f4f0e8; color: #111; display: grid; place-items: center; min-height: 100vh; padding: 24px; }
+    .card { max-width: 440px; width: 100%; background: #fff; border: 3px solid #111; border-radius: 12px; box-shadow: 6px 6px 0 #111; padding: 32px; text-align: center; }
+    .code { font-family: ui-monospace, monospace; font-size: 72px; font-weight: 900; line-height: 1; margin: 0; }
+    h1 { font-size: 22px; font-weight: 900; text-transform: uppercase; margin: 12px 0 8px; }
+    p { font-size: 15px; line-height: 1.5; margin: 0 0 20px; }
+    a { display: inline-block; background: #ffd84d; color: #111; text-decoration: none; font-weight: 900; border: 2px solid #111; border-radius: 8px; padding: 10px 18px; box-shadow: 3px 3px 0 #111; }
+  </style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; frame-src 'self' blob:; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><style id="local-cleanup">/* Local display customizations; the downloaded Jellykit files stay untouched. */
+a[href^="/contact"],
+a[href^="https://x.com/arorabuilds"],
+a[href*="buymeacoffee.com"],
+a[href^="mailto:wickedcroc@gmail.com"],
+section[aria-label="Sponsor slots"],
+section[aria-label="Jellykit Site"] div:has(> div > a[href^="mailto:wickedcroc@gmail.com"]) {
+  display: none !important;
+}
+
+/* Hide the pictured homepage introduction, privacy panel and footer. */
+section[aria-label="Jellykit Site"] div:has(> h1),
+section[data-cat="security"] div:has(> #sec-security),
+main footer {
+  display: none !important;
+}
+section[data-cat="security"] .card > .grid {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
+
+/* Hide the Settings privacy link and the server-costs promotional row. */
+main div:has(> h2) a[href="/privacy/"],
+main div.grid:has(> div > h2):has(> div > a[href^="https://x.com/arorabuilds"]) {
+  display: none !important;
+}
+
+/* Hide Privacy navigation links. */
+a[href="/privacy"], a[href="/privacy/"] { display: none !important; }
+
+/* Local ToolKit branding for the desktop sidebar and mobile header. */
+a[aria-label="Jellykit Site: home"] > span > svg {
+  display: none;
+}
+a[aria-label="Jellykit Site: home"] > span::before {
+  content: "T";
+  display: inline-flex;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: #ffd84d;
+  color: #111;
+  font-size: 17px;
+  font-weight: 900;
+  line-height: 1;
+}
+a[aria-label="Jellykit Site: home"] > span > span {
+  font-size: 0 !important;
+  text-transform: none;
+}
+a[aria-label="Jellykit Site: home"] > span > span::after {
+  content: "ToolKit";
+  font-size: 17px;
+}
+
+/* Hide the dashboard favorites panel and give recent files the full width. */
+section[aria-label="Your workspace"] > div:nth-child(2) { display: none !important; }
+section[aria-label="Your workspace"] { grid-template-columns: minmax(0, 1fr) !important; }
+
+/* The Career category contains only a sponsorship placeholder. */
+li:has(> div > a[href="/career/"]),
+a[href="/career/"],
+a[href="/career"] { display: none !important; }
+</style></head>
+<body>
+  <main class="card">
+    <p class="code" id="code">404</p>
+    <h1 id="heading">Page not found</h1>
+    <p id="status">This page does not exist on Jellykit Site.</p>
+    <a href="/">Go to dashboard</a>
+  </main>
+  <script>
+    (async function () {
+      var locRe = /^\/(?:zh|ja|es|fr|de|hi|pt|ru|te|ta|pl|nl|kn|vi|id|ur|bho|mai|ko|bn|ar)(?:\/|$)/;
+      if (!locRe.test(location.pathname) || !("serviceWorker" in navigator)) return;
+      var key = "jk-sw-boot:" + location.pathname + location.search;
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+      document.getElementById("code").textContent = "…";
+      document.getElementById("heading").textContent = "Opening localized edition";
+      document.getElementById("status").textContent = "Activating offline language router…";
+      try {
+        await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+        await navigator.serviceWorker.ready;
+        if (!navigator.serviceWorker.controller) {
+          await new Promise(function (resolve) {
+            var timer = setTimeout(resolve, 1500);
+            navigator.serviceWorker.addEventListener("controllerchange", function () {
+              clearTimeout(timer);
+              resolve();
+            }, { once: true });
+          });
+        }
+        location.replace(location.href);
+      } catch (err) {
+        document.getElementById("code").textContent = "404";
+        document.getElementById("heading").textContent = "Page not found";
+        document.getElementById("status").textContent = "Could not load localized page.";
+      }
+    })();
+  </script>
+</body>
+</html>
