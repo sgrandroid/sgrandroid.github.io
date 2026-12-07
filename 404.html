@@ -79,6 +79,16 @@ section[aria-label="Your workspace"] { grid-template-columns: minmax(0, 1fr) !im
 li:has(> div > a[href="/career/"]),
 a[href="/career/"],
 a[href="/career"] { display: none !important; }
+
+/* Hide the timed support popup without affecting other dialogs. */
+aside[role="dialog"][aria-labelledby="support-popup-title"] {
+  display: none !important;
+}
+
+/* Hide the Favorites navigation entry without deleting saved favorites. */
+aside[aria-label="Main navigation"] a[href="/favorites/"] {
+  display: none !important;
+}
 </style><script id="toolkit-title">(()=>{const set=()=>{if(document.title!=="ToolKit")document.title="ToolKit"};set();new MutationObserver(set).observe(document.head,{childList:true,subtree:true,characterData:true})})();</script></head>
 <body>
   <main class="card">
