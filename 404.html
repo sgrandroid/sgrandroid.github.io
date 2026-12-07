@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>404 | Jellykit Site</title>
+  <title>ToolKit</title>
   <link rel="icon" href="/icon.svg">
   <style>
     body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f4f0e8; color: #111; display: grid; place-items: center; min-height: 100vh; padding: 24px; }
@@ -79,7 +79,7 @@ section[aria-label="Your workspace"] { grid-template-columns: minmax(0, 1fr) !im
 li:has(> div > a[href="/career/"]),
 a[href="/career/"],
 a[href="/career"] { display: none !important; }
-</style></head>
+</style><script id="toolkit-title">(()=>{const set=()=>{if(document.title!=="ToolKit")document.title="ToolKit"};set();new MutationObserver(set).observe(document.head,{childList:true,subtree:true,characterData:true})})();</script></head>
 <body>
   <main class="card">
     <p class="code" id="code">404</p>
