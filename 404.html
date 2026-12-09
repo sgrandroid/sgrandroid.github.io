@@ -89,7 +89,14 @@ aside[role="dialog"][aria-labelledby="support-popup-title"] {
 aside[aria-label="Main navigation"] a[href="/favorites/"] {
   display: none !important;
 }
-</style><script id="toolkit-title">(()=>{const set=()=>{if(document.title!=="ToolKit")document.title="ToolKit"};set();new MutationObserver(set).observe(document.head,{childList:true,subtree:true,characterData:true})})();</script></head>
+
+
+/* Passport photo tool in the Images category. */
+.toolkit-passport-grid { margin-bottom: 1rem; }
+.toolkit-passport-grid[hidden] { display: none !important; }
+.toolkit-passport-icon { display:flex; align-items:center; justify-content:center; width:40px; height:40px; border:2px solid var(--ink); border-radius:6px; background:var(--cat); color:#111; font-size:22px; font-weight:900; }
+section[data-toolkit-passport-match="true"] > .card-flat.stripes { display:none !important; }
+</style><script id="toolkit-title">(()=>{const set=()=>{if(document.title!=="ToolKit")document.title="ToolKit"};set();new MutationObserver(set).observe(document.head,{childList:true,subtree:true,characterData:true})})();</script><script defer src="/toolkit-passport-nav.js"></script></head>
 <body>
   <main class="card">
     <p class="code" id="code">404</p>

@@ -1,0 +1,1 @@
+import{a as e,r as t}from"./handoff.fmSCualF.js";document.querySelectorAll(`[data-result] a[data-carry]`).forEach(n=>n.addEventListener(`click`,async r=>{if(r.metaKey||r.ctrlKey||r.shiftKey||r.button!==0)return;r.preventDefault();let i=await t();i.length&&await e(i,n.closest(`[data-result]`).dataset.from),location.href=n.href}));
